@@ -1,0 +1,81 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "cmake",
+      "command": "build",
+      "group": "none",
+      "label": "FSP Smart Configurator",
+      "detail": "Edit configuration in FSP Smart Configurator",
+      "targets": [
+        "open_rasc_foc"
+      ],
+      "presentation": {
+        "panel": "shared",
+        "echo": false,
+        "focus": false,
+        "reveal": "silent",
+        "showReuseMessage": false,
+        "clear": false
+      }
+    },
+    {
+      "type": "shell",
+      "command": "cmake -P cmake/prebuild.cmake",
+      "group": "none",
+      "label": "Regenerate Project Content"
+    },
+    {
+      "type": "cmake",
+      "command": "configure",
+      "group": "none",
+      "label": "Configure Project"
+    },
+    {
+      "type": "cmake",
+      "command": "build",
+      "group": "build",
+      "label": "Build Project",
+      "dependsOn": [
+        "Configure Project"
+      ]
+    },
+    {
+      "label": "Flash (编译 + 烧录，不调试)",
+      "detail": "Build Project 后通过 DAP-Link 烧录到芯片，烧完自动复位运行",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "-m", "pyocd", "flash",
+        "-t", "r7fa6m5bf",
+        "${workspaceFolder}/build/Debug/foc.elf"
+      ],
+      "dependsOn": ["Build Project"],
+      "problemMatcher": [],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "Flash Only (只烧录现有 elf，不编译)",
+      "detail": "把 build/Debug/foc.elf 原样烧进芯片，不做编译",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "-m", "pyocd", "flash",
+        "-t", "r7fa6m5bf",
+        "${workspaceFolder}/build/Debug/foc.elf"
+      ],
+      "problemMatcher": [],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    }
+  ]
+}
