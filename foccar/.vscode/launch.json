@@ -10,7 +10,8 @@
       "executable": "${workspaceFolder}/build/Debug/foccar.elf",
       "targetId": "r7fa6m5bf",
       "pyocdPath": "C:/Users/wyp20/AppData/Roaming/Python/Python311/Scripts/pyocd.exe",
-      "armToolchainPath": "C:/Program Files (x86)/Arm/GNU Toolchain mingw-w64-i686-arm-none-eabi/bin",
+      "armToolchainPath": "C:/Renesas/RA/e2studio_v2026-04.2_fsp_v6.5.0/toolchains/gcc_arm/13.2.rel1/bin",
+      "overrideGDBServerStartedRegex": "GDB server listening on port \\d+",
       "preLaunchTask": "Build Project",
       "runToEntryPoint": "main",
       "showDevDebugOutput": "none"
@@ -24,7 +25,8 @@
       "executable": "${workspaceFolder}/build/Debug/foccar.elf",
       "targetId": "r7fa6m5bf",
       "pyocdPath": "C:/Users/wyp20/AppData/Roaming/Python/Python311/Scripts/pyocd.exe",
-      "armToolchainPath": "C:/Program Files (x86)/Arm/GNU Toolchain mingw-w64-i686-arm-none-eabi/bin",
+      "armToolchainPath": "C:/Renesas/RA/e2studio_v2026-04.2_fsp_v6.5.0/toolchains/gcc_arm/13.2.rel1/bin",
+      "overrideGDBServerStartedRegex": "GDB server listening on port \\d+",
       "showDevDebugOutput": "none"
     },
     {

@@ -8,5 +8,8 @@
         <peripheral name="PORT3.CM33" group="PORT">
             <slot name="P300.CM33" secure="true"/>
         </peripheral>
+        <peripheral name="PORT4.CM33" group="PORT">
+            <slot name="P400.CM33" secure="true"/>
+        </peripheral>
     </partition>
 </azone>
