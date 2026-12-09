@@ -32,7 +32,11 @@ build.ninja
 *.pclog
 
 # ---- IDE / editor (local machine settings) ----
-.vscode/
+# 只保留与工程强相关的调试/构建配置，其余本机个性化设置继续忽略
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/settings.json
 .theia/
 .settings/
 *.code-workspace
