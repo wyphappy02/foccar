@@ -16,6 +16,18 @@
       "showDevDebugOutput": "none"
     },
     {
+      "name": "DAP-Link 附加调试 (不烧录)",
+      "type": "cortex-debug",
+      "request": "attach",
+      "servertype": "pyocd",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/Debug/foccar.elf",
+      "targetId": "r7fa6m5bf",
+      "pyocdPath": "C:/Users/wyp20/AppData/Roaming/Python/Python311/Scripts/pyocd.exe",
+      "armToolchainPath": "C:/Program Files (x86)/Arm/GNU Toolchain mingw-w64-i686-arm-none-eabi/bin",
+      "showDevDebugOutput": "none"
+    },
+    {
       "name": "Renesas GDB Debugging (J-Link / E2)",
       "type": "renesas-hardware",
       "request": "launch",

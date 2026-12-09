@@ -39,6 +39,43 @@
       "dependsOn": [
         "Configure Project"
       ]
+    },
+    {
+      "label": "Flash (编译 + 烧录，不调试)",
+      "detail": "Build Project 后通过 DAP-Link 烧录到芯片，烧完自动复位运行",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "-m", "pyocd", "flash",
+        "-t", "r7fa6m5bf",
+        "${workspaceFolder}/build/Debug/foccar.elf"
+      ],
+      "dependsOn": ["Build Project"],
+      "problemMatcher": [],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "Flash Only (只烧录现有 elf，不编译)",
+      "detail": "把 build/Debug/foccar.elf 原样烧进芯片，不做编译",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "-m", "pyocd", "flash",
+        "-t", "r7fa6m5bf",
+        "${workspaceFolder}/build/Debug/foccar.elf"
+      ],
+      "problemMatcher": [],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
     }
   ]
 }
